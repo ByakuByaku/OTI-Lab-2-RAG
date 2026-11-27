@@ -1,0 +1,9 @@
+psycopg[binary]
+numpy
+pypdf
+python-docx
+fpdf2
+sentence-transformers
+requests
+pytesseract
+pdf2image

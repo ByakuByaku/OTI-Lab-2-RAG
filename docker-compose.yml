@@ -1,0 +1,42 @@
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: rag-ollama
+    ports:
+      - "11434:11434" 
+    volumes:
+      - ollama-models:/root/.ollama
+
+  py:
+    image: python:3.12-slim
+    container_name: rag-py
+    working_dir: /app
+    volumes:
+      - .:/app                               
+      - hf-cache:/root/.cache/huggingface      
+    ports:
+      - "8501:8501"   
+    command: sleep infinity
+    depends_on:
+      - ollama
+    environment:
+      PYTHONUTF8: "1"
+      PYTHONUNBUFFERED: "1"
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: rag-db
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: rag
+    ports:
+      - "5436:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  minio-data:
+  qdrant-data:
+  ollama-models:
+  hf-cache:
+  pgdata:
